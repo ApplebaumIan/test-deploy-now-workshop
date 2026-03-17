@@ -129,6 +129,7 @@
 
     <div class="student-banner">
         <h1>👋 Hello from <strong>Ian Applebaum</strong>!</h1>
+	<div id="api-message">Loading...</div>
     </div>
 
     <!-- ================================================================
@@ -166,8 +167,27 @@
                 <li><strong>Part 3 (Lab)</strong> — Docker: run this locally with <code>docker compose</code></li>
             </ul>
         </div>
-
     </div>
 
 </body>
+<footer>
+
+
+<script>
+fetch('/api/hello')
+.then(function (response) {
+    return response.json();
+})
+.then(function (json) {
+    console.log(json);
+
+    // Update the page with the message
+    document.getElementById('api-message').textContent = json.message;
+})
+.catch(function (err) {
+    console.error(err);
+    document.getElementById('api-message').textContent = 'Error loading message';
+});
+</script>
+  </footer>
 </html>

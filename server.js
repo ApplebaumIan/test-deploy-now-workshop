@@ -29,3 +29,7 @@ app.listen(PORT, () => {
   console.log(`Workshop app running → http://localhost:${PORT}`);
   console.log(`Serving files from: ${path.join(__dirname, 'public')}`);
 });
+
+app.get('/api/hello', (req, res) => {
+  res.json({ message: 'Hello from the API!', timestamp: new Date() });
+});
